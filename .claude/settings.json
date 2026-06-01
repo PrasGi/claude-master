@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(ls *)", "Bash(cat *)", "Bash(find *)", "Bash(grep *)",
+      "Bash(rg *)", "Bash(fd *)", "Bash(echo *)", "Bash(pwd)",
+      "Bash(which *)", "Bash(env)", "Bash(printenv *)",
+      "Bash(curl -s *)", "Bash(wget -q *)",
+      "Bash(npm *)", "Bash(npx *)", "Bash(pnpm *)", "Bash(yarn *)", "Bash(bun *)",
+      "Bash(node *)",
+      "Bash(go *)",
+      "Bash(python *)", "Bash(python3 *)", "Bash(pytest *)", "Bash(uv *)",
+      "Bash(pip *)", "Bash(pip3 *)",
+      "Bash(php *)", "Bash(composer *)",
+      "Bash(java *)", "Bash(./gradlew *)", "Bash(mvn *)", "Bash(gradle *)",
+      "Bash(docker build *)", "Bash(docker compose *)", "Bash(docker ps *)",
+      "Bash(docker logs *)", "Bash(docker inspect *)",
+      "Bash(kubectl get *)", "Bash(kubectl describe *)",
+      "Bash(kubectl logs *)", "Bash(kubectl apply *)",
+      "Bash(terraform plan *)", "Bash(terraform validate)",
+      "Bash(terraform fmt *)", "Bash(terraform init *)",
+      "Bash(tflint *)", "Bash(checkov *)",
+      "Bash(make *)", "Bash(just *)",
+      "Bash(jq *)", "Bash(yq *)",
+      "Bash(wc *)", "Bash(sort *)", "Bash(uniq *)", "Bash(awk *)", "Bash(sed *)",
+      "Bash(head *)", "Bash(tail *)", "Bash(diff *)", "Bash(patch *)",
+      "Bash(tar *)", "Bash(zip *)", "Bash(unzip *)",
+      "Bash(date *)", "Bash(uptime)", "Bash(df *)", "Bash(du *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(sudo rm *)",
+      "Bash(git push --force)",
+      "Bash(git push -f)",
+      "Bash(git push origin main)",
+      "Bash(git push origin master)",
+      "Bash(kubectl delete namespace *)",
+      "Bash(kubectl delete all *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform apply -auto-approve)",
+      "Bash(chmod -R 777 *)",
+      "Bash(dd if=*)"
+    ]
+  },
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/session-start.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/pre-tool-guard.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|str_replace_based_edit_tool|create_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/post-secret-scan.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/post-lint.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/post-test-runner.sh"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/pre-compact.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/stop-notify.sh"
+          }
+        ]
+      }
+    ]
+  },
+
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "0"
+  },
+
+  "cleanupPeriodDays": 60,
+  "autoMemoryEnabled": true
+}

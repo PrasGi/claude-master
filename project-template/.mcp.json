@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "github": {
+      "type": "url",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "note": "GitHub MCP — issues, PRs, repos. Auth via GITHUB_TOKEN env var."
+    },
+    "atlassian": {
+      "type": "url",
+      "url": "https://mcp.atlassian.com/v1/mcp",
+      "note": "Jira + Confluence. Auth via Atlassian OAuth."
+    },
+    "slack": {
+      "type": "url",
+      "url": "https://mcp.slack.com/mcp",
+      "note": "Slack messages, channels. Auth via Slack OAuth."
+    },
+    "notion": {
+      "type": "url",
+      "url": "https://mcp.notion.com/mcp",
+      "note": "Notion pages and databases."
+    },
+    "figma": {
+      "type": "url",
+      "url": "https://mcp.figma.com/mcp",
+      "note": "Figma files and components."
+    }
+  }
+}
